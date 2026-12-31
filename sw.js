@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ki-tools-v4.0';
+const CACHE_NAME = 'ki-tools-v4.1';
 const FILES = [
     './', './index.html', './tools.html', './game.html', './site.html',
     './style.css', './favicon.svg', './manifest.json'
