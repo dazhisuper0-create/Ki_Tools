@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#FF8C00">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=15">
     <style>
         .tool-section {
             background: var(--card-bg);
@@ -158,7 +158,7 @@
     </style>
 </head>
 <body>
-      <div class="aquarium">
+    <div class="aquarium">
         <div class="fish">🐠</div>
         <div class="fish">🐟</div>
         <div class="fish">🐡</div>
@@ -173,12 +173,11 @@
         <div class="bubble-fish"></div>
     </div>
 
-    <!-- Nyan Cat (виден только в теме Nyan) -->
     <div class="nyan-cat-anim">🐱</div>
     <div class="nyan-cat-anim">🌈</div>
     <div class="nyan-cat-anim">🐱</div>
     <div class="nyan-cat-anim">🌈</div>
-   
+
     <header class="header">
         <a href="index.html" class="logo">Ki<span>.</span>Tools</a>
         <nav class="nav">
@@ -248,7 +247,6 @@
 
         <div class="tool-section">
             <h2>🔄 Конвертер единиц</h2>
-
             <div class="field">
                 <label>Категория</label>
                 <select id="convCategory" onchange="updateConverterUnits()">
@@ -259,12 +257,10 @@
                     <option value="volume">🧪 Объём</option>
                 </select>
             </div>
-
             <div class="field">
                 <label>Значение</label>
                 <input type="number" id="convInput" value="1" oninput="convertUnits()" placeholder="Введите число">
             </div>
-
             <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; margin-bottom: 18px;">
                 <div class="field" style="margin-bottom: 0;">
                     <label>Из</label>
@@ -276,19 +272,58 @@
                     <select id="convTo" onchange="convertUnits()"></select>
                 </div>
             </div>
-
             <div class="result-box" id="convResult" style="font-size: 22px;">1 = 1</div>
-
             <div class="btn-row" style="margin-top: 15px;">
                 <button class="btn btn-secondary" onclick="copyConversion()">📋 Копировать результат</button>
             </div>
             <div class="copy-msg" id="convCopyMsg">✅ Результат скопирован!</div>
         </div>
 
+        <div class="tool-section">
+            <h2>🍅 Таймер Pomodoro</h2>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div id="pomodoroDisplay" style="font-size: 72px; font-weight: 900; font-family: 'Courier New', monospace; color: var(--primary); text-shadow: 0 0 30px rgba(255,140,0,0.4);">25:00</div>
+                <div id="pomodoroPhase" style="font-size: 16px; color: var(--text-dim); margin-top: 8px;">Время работать! 🍅</div>
+            </div>
+            <div class="btn-row" style="justify-content: center;">
+                <button class="btn" id="pomodoroStartBtn" onclick="pomodoroToggle()">▶ Старт</button>
+                <button class="btn btn-secondary" onclick="pomodoroReset()">🔄 Сброс</button>
+            </div>
+            <div style="margin-top: 20px;">
+                <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--text-dim); margin-bottom: 6px;">
+                    <span>Прогресс</span>
+                    <span id="pomodoroProgressText">0%</span>
+                </div>
+                <div style="width: 100%; height: 12px; background: rgba(255,255,255,0.1); border-radius: 50px; overflow: hidden; border: 1px solid var(--card-border);">
+                    <div id="pomodoroProgressBar" style="width: 0%; height: 100%; background: var(--primary); border-radius: 50px; transition: width 1s linear;"></div>
+                </div>
+            </div>
+            <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="pomodoroSetMode('work')" style="font-size: 13px; padding: 8px 16px;">🍅 Работа (25 мин)</button>
+                <button class="btn btn-secondary" onclick="pomodoroSetMode('short')" style="font-size: 13px; padding: 8px 16px;">☕ Отдых (5 мин)</button>
+                <button class="btn btn-secondary" onclick="pomodoroSetMode('long')" style="font-size: 13px; padding: 8px 16px;">🛋️ Долгий отдых (15 мин)</button>
+            </div>
+        </div>
+
+        <div class="tool-section">
+            <h2>📝 Список дел</h2>
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <input type="text" id="todoInput" placeholder="Добавить задачу..."
+                    style="flex: 1; padding: 12px 15px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.1); color: var(--text); font-size: 15px; font-family: inherit; outline: none;"
+                    onkeydown="if(event.key==='Enter') addTodo()">
+                <button class="btn" onclick="addTodo()">➕</button>
+            </div>
+            <div id="todoList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            <div class="btn-row" style="margin-top: 15px; justify-content: center;">
+                <button class="btn btn-secondary" onclick="clearTodos()">🗑️ Очистить всё</button>
+            </div>
+            <p class="hint">Задачи сохраняются в браузере</p>
+        </div>
+
     </div>
 
     <footer class="footer">
-        <p>© 2026-2027 Ki Tools · От <strong>DONATE BOUSE STUDIO</strong> · Сделано с 🍊</p>
+        <p>© 2026 Ki Tools · От <strong>DONATE BOUSE STUDIO</strong> · Сделано с 🍊</p>
     </footer>
 
     <div class="modal-overlay" id="settingsModal">
@@ -304,11 +339,10 @@
                 <div class="theme-option theme-red" onclick="setTheme('red')">🔴 Красная</div>
                 <div class="theme-option theme-space" onclick="setTheme('space')">🌌 Космос</div>
                 <div class="theme-option theme-nyan" onclick="setTheme('nyan')">🐱 Nyan Cat</div>
-                <div class="theme-option theme-yellow" onclick="setTheme('yellow')">🟡 Жёлтая</div>
+                <div class="theme-option theme-yellow" onclick="setTheme('yellow')">☀️ Жёлтая</div>
                 <div class="theme-option theme-darkred" onclick="setTheme('darkred')">🍷 Тёмно-красная</div>
                 <div class="theme-option theme-sakura" onclick="setTheme('sakura')">🌸 Сакура</div>
                 <div class="theme-option theme-ice" onclick="setTheme('ice')">❄️ Лёд</div>
-                <div class="theme-option theme-brown" onclick="setTheme('brown')">🟤 Коричневая</div>
             </div>
             <button class="close-btn" onclick="closeSettings()">Готово</button>
         </div>
@@ -322,9 +356,7 @@
             document.getElementById('settingsModal').classList.add('active');
             document.querySelectorAll('.theme-option').forEach(opt => {
                 opt.classList.remove('active');
-                if (opt.classList.contains('theme-' + localStorage.getItem('ki-theme'))) {
-                    opt.classList.add('active');
-                }
+                if (opt.classList.contains('theme-' + localStorage.getItem('ki-theme'))) opt.classList.add('active');
             });
         }
         function closeSettings() { document.getElementById('settingsModal').classList.remove('active'); }
@@ -332,45 +364,33 @@
             document.documentElement.setAttribute('data-theme', theme);
             localStorage.setItem('ki-theme', theme);
             document.querySelectorAll('.theme-option').forEach(opt => opt.classList.remove('active'));
-            event.target.classList.add('active');
+            if (event && event.target) event.target.classList.add('active');
         }
-        document.getElementById('settingsModal').addEventListener('click', function(e) {
-            if (e.target === this) closeSettings();
-        });
+        document.getElementById('settingsModal').addEventListener('click', function(e) { if (e.target === this) closeSettings(); });
 
+        // ===== ГЕНЕРАТОР ПАРОЛЕЙ =====
         function updateLength() {
             document.getElementById('lengthValue').textContent = document.getElementById('passLength').value;
         }
-
         function generatePassword() {
             const length = parseInt(document.getElementById('passLength').value);
             const useUpper = document.getElementById('useUpper').checked;
             const useLower = document.getElementById('useLower').checked;
             const useDigits = document.getElementById('useDigits').checked;
             const useSymbols = document.getElementById('useSymbols').checked;
-
             let chars = '';
             if (useUpper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
             if (useLower) chars += 'abcdefghijklmnopqrstuvwxyz';
             if (useDigits) chars += '0123456789';
             if (useSymbols) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
-
-            if (chars === '') {
-                document.getElementById('passwordResult').textContent = 'Выбери хотя бы один тип символов!';
-                return;
-            }
-
+            if (chars === '') { document.getElementById('passwordResult').textContent = 'Выбери хотя бы один тип символов!'; return; }
             let password = '';
             const array = new Uint32Array(length);
             crypto.getRandomValues(array);
-            for (let i = 0; i < length; i++) {
-                password += chars[array[i] % chars.length];
-            }
-
+            for (let i = 0; i < length; i++) password += chars[array[i] % chars.length];
             document.getElementById('passwordResult').textContent = password;
             document.getElementById('copyMsg').classList.remove('show');
         }
-
         function copyPassword() {
             const text = document.getElementById('passwordResult').textContent;
             if (text === 'Нажми «Сгенерировать»' || text.includes('Выбери хотя бы')) return;
@@ -381,6 +401,7 @@
             });
         }
 
+        // ===== КАЛЬКУЛЯТОР =====
         let calcExpr = '';
         function calcInput(val) { calcExpr += val; updateCalcDisplay(); }
         function calcClear() {
@@ -408,138 +429,54 @@
             }
         }
 
-        // ===== КОНВЕРТЕР ЕДИНИЦ =====
+        // ===== КОНВЕРТЕР =====
         const CONV_UNITS = {
-            length: {
-                name: 'Длина',
-                units: {
-                    'mm': { name: 'Миллиметры', factor: 0.001 },
-                    'cm': { name: 'Сантиметры', factor: 0.01 },
-                    'm':  { name: 'Метры', factor: 1 },
-                    'km': { name: 'Километры', factor: 1000 },
-                    'in': { name: 'Дюймы', factor: 0.0254 },
-                    'ft': { name: 'Футы', factor: 0.3048 },
-                    'yd': { name: 'Ярды', factor: 0.9144 },
-                    'mi': { name: 'Мили', factor: 1609.344 }
-                }
-            },
-            weight: {
-                name: 'Вес',
-                units: {
-                    'mg': { name: 'Миллиграммы', factor: 0.000001 },
-                    'g':  { name: 'Граммы', factor: 0.001 },
-                    'kg': { name: 'Килограммы', factor: 1 },
-                    't':  { name: 'Тонны', factor: 1000 },
-                    'oz': { name: 'Унции', factor: 0.0283495 },
-                    'lb': { name: 'Фунты', factor: 0.453592 }
-                }
-            },
-            temp: {
-                name: 'Температура',
-                units: {
-                    'c': { name: 'Цельсий' },
-                    'f': { name: 'Фаренгейт' },
-                    'k': { name: 'Кельвин' }
-                }
-            },
-            area: {
-                name: 'Площадь',
-                units: {
-                    'mm2': { name: 'мм²', factor: 0.000001 },
-                    'cm2': { name: 'см²', factor: 0.0001 },
-                    'm2':  { name: 'м²', factor: 1 },
-                    'km2': { name: 'км²', factor: 1000000 },
-                    'ha':  { name: 'Гектары', factor: 10000 },
-                    'ac':  { name: 'Акры', factor: 4046.86 }
-                }
-            },
-            volume: {
-                name: 'Объём',
-                units: {
-                    'ml': { name: 'Миллилитры', factor: 0.001 },
-                    'l':  { name: 'Литры', factor: 1 },
-                    'm3': { name: 'м³', factor: 1000 },
-                    'gal': { name: 'Галлоны (US)', factor: 3.78541 },
-                    'pt': { name: 'Пинты (US)', factor: 0.473176 }
-                }
-            }
+            length: { name: 'Длина', units: { 'mm': { name: 'Миллиметры', factor: 0.001 }, 'cm': { name: 'Сантиметры', factor: 0.01 }, 'm': { name: 'Метры', factor: 1 }, 'km': { name: 'Километры', factor: 1000 }, 'in': { name: 'Дюймы', factor: 0.0254 }, 'ft': { name: 'Футы', factor: 0.3048 }, 'yd': { name: 'Ярды', factor: 0.9144 }, 'mi': { name: 'Мили', factor: 1609.344 } } },
+            weight: { name: 'Вес', units: { 'mg': { name: 'Миллиграммы', factor: 0.000001 }, 'g': { name: 'Граммы', factor: 0.001 }, 'kg': { name: 'Килограммы', factor: 1 }, 't': { name: 'Тонны', factor: 1000 }, 'oz': { name: 'Унции', factor: 0.0283495 }, 'lb': { name: 'Фунты', factor: 0.453592 } } },
+            temp: { name: 'Температура', units: { 'c': { name: 'Цельсий' }, 'f': { name: 'Фаренгейт' }, 'k': { name: 'Кельвин' } } },
+            area: { name: 'Площадь', units: { 'mm2': { name: 'мм²', factor: 0.000001 }, 'cm2': { name: 'см²', factor: 0.0001 }, 'm2': { name: 'м²', factor: 1 }, 'km2': { name: 'км²', factor: 1000000 }, 'ha': { name: 'Гектары', factor: 10000 }, 'ac': { name: 'Акры', factor: 4046.86 } } },
+            volume: { name: 'Объём', units: { 'ml': { name: 'Миллилитры', factor: 0.001 }, 'l': { name: 'Литры', factor: 1 }, 'm3': { name: 'м³', factor: 1000 }, 'gal': { name: 'Галлоны (US)', factor: 3.78541 }, 'pt': { name: 'Пинты (US)', factor: 0.473176 } } }
         };
-
         function updateConverterUnits() {
             const category = document.getElementById('convCategory').value;
             const units = CONV_UNITS[category].units;
             const fromSelect = document.getElementById('convFrom');
             const toSelect = document.getElementById('convTo');
-
-            fromSelect.innerHTML = '';
-            toSelect.innerHTML = '';
-
+            fromSelect.innerHTML = ''; toSelect.innerHTML = '';
             const keys = Object.keys(units);
             keys.forEach((key) => {
-                const opt1 = document.createElement('option');
-                opt1.value = key;
-                opt1.textContent = units[key].name;
-                fromSelect.appendChild(opt1);
-
-                const opt2 = document.createElement('option');
-                opt2.value = key;
-                opt2.textContent = units[key].name;
-                toSelect.appendChild(opt2);
+                const opt1 = document.createElement('option'); opt1.value = key; opt1.textContent = units[key].name; fromSelect.appendChild(opt1);
+                const opt2 = document.createElement('option'); opt2.value = key; opt2.textContent = units[key].name; toSelect.appendChild(opt2);
             });
-
             fromSelect.value = keys[0];
             toSelect.value = keys[1] || keys[0];
             convertUnits();
         }
-
         function convertUnits() {
             const category = document.getElementById('convCategory').value;
             const from = document.getElementById('convFrom').value;
             const to = document.getElementById('convTo').value;
             const input = parseFloat(document.getElementById('convInput').value);
-
-            if (isNaN(input)) {
-                document.getElementById('convResult').textContent = '—';
-                return;
-            }
-
+            if (isNaN(input)) { document.getElementById('convResult').textContent = '—'; return; }
             let result;
-
             if (category === 'temp') {
                 let celsius;
-                if (from === 'c') celsius = input;
-                else if (from === 'f') celsius = (input - 32) * 5 / 9;
-                else celsius = input - 273.15;
-
-                if (to === 'c') result = celsius;
-                else if (to === 'f') result = celsius * 9 / 5 + 32;
-                else result = celsius + 273.15;
+                if (from === 'c') celsius = input; else if (from === 'f') celsius = (input - 32) * 5 / 9; else celsius = input - 273.15;
+                if (to === 'c') result = celsius; else if (to === 'f') result = celsius * 9 / 5 + 32; else result = celsius + 273.15;
             } else {
                 const units = CONV_UNITS[category].units;
                 const inBase = input * units[from].factor;
                 result = inBase / units[to].factor;
             }
-
             let formatted;
-            if (Math.abs(result) >= 1000000 || (Math.abs(result) < 0.001 && result !== 0)) {
-                formatted = result.toExponential(4);
-            } else {
-                formatted = parseFloat(result.toFixed(6));
-            }
-
-            document.getElementById('convResult').textContent =
-                `${input} ${CONV_UNITS[category].units[from].name} = ${formatted} ${CONV_UNITS[category].units[to].name}`;
+            if (Math.abs(result) >= 1000000 || (Math.abs(result) < 0.001 && result !== 0)) formatted = result.toExponential(4);
+            else formatted = parseFloat(result.toFixed(6));
+            document.getElementById('convResult').textContent = `${input} ${CONV_UNITS[category].units[from].name} = ${formatted} ${CONV_UNITS[category].units[to].name}`;
         }
-
         function swapConverter() {
-            const from = document.getElementById('convFrom');
-            const to = document.getElementById('convTo');
-            const temp = from.value;
-            from.value = to.value;
-            to.value = temp;
-            convertUnits();
+            const from = document.getElementById('convFrom'); const to = document.getElementById('convTo');
+            const temp = from.value; from.value = to.value; to.value = temp; convertUnits();
         }
-
         function copyConversion() {
             const text = document.getElementById('convResult').textContent;
             if (text === '—') return;
@@ -549,9 +486,116 @@
                 setTimeout(() => msg.classList.remove('show'), 2000);
             });
         }
-
         updateConverterUnits();
 
+        // ===== POMODORO =====
+        let pomodoroTime = 25 * 60;
+        let pomodoroInitialTime = 25 * 60;
+        let pomodoroInterval = null;
+        let pomodoroRunning = false;
+        let pomodoroMode = 'work';
+        const POMODORO_MODES = {
+            work: { time: 25 * 60, label: 'Время работать! 🍅', color: 'var(--primary)' },
+            short: { time: 5 * 60, label: 'Время отдохнуть! ☕', color: '#4CAF50' },
+            long: { time: 15 * 60, label: 'Долгий отдых! 🛋️', color: '#2196F3' }
+        };
+        function pomodoroFormat(seconds) {
+            const m = Math.floor(seconds / 60); const s = seconds % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+        function pomodoroUpdateDisplay() {
+            document.getElementById('pomodoroDisplay').textContent = pomodoroFormat(pomodoroTime);
+            document.getElementById('pomodoroPhase').textContent = POMODORO_MODES[pomodoroMode].label;
+            document.getElementById('pomodoroDisplay').style.color = POMODORO_MODES[pomodoroMode].color;
+            document.getElementById('pomodoroDisplay').style.textShadow = `0 0 30px ${POMODORO_MODES[pomodoroMode].color}40`;
+            const progress = ((pomodoroInitialTime - pomodoroTime) / pomodoroInitialTime) * 100;
+            document.getElementById('pomodoroProgressBar').style.width = progress + '%';
+            document.getElementById('pomodoroProgressText').textContent = Math.round(progress) + '%';
+        }
+        function pomodoroToggle() {
+            if (pomodoroRunning) {
+                clearInterval(pomodoroInterval); pomodoroRunning = false;
+                document.getElementById('pomodoroStartBtn').textContent = '▶ Продолжить';
+            } else {
+                pomodoroRunning = true;
+                document.getElementById('pomodoroStartBtn').textContent = '⏸ Пауза';
+                pomodoroInterval = setInterval(() => {
+                    if (pomodoroTime > 0) { pomodoroTime--; pomodoroUpdateDisplay(); }
+                    else {
+                        clearInterval(pomodoroInterval); pomodoroRunning = false;
+                        document.getElementById('pomodoroStartBtn').textContent = '▶ Старт';
+                        pomodoroFinish();
+                    }
+                }, 1000);
+            }
+        }
+        function pomodoroReset() {
+            clearInterval(pomodoroInterval); pomodoroRunning = false;
+            pomodoroTime = POMODORO_MODES[pomodoroMode].time;
+            pomodoroInitialTime = pomodoroTime;
+            document.getElementById('pomodoroStartBtn').textContent = '▶ Старт';
+            pomodoroUpdateDisplay();
+        }
+        function pomodoroSetMode(mode) { pomodoroMode = mode; pomodoroReset(); }
+        function pomodoroFinish() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode); gainNode.connect(audioCtx.destination);
+                oscillator.frequency.value = 800; oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1);
+                oscillator.start(); oscillator.stop(audioCtx.currentTime + 1);
+            } catch (e) {}
+            if (Notification.permission === 'granted') new Notification('🍅 Pomodoro', { body: POMODORO_MODES[pomodoroMode].label });
+            else if (Notification.permission !== 'denied') Notification.requestPermission();
+            alert(POMODORO_MODES[pomodoroMode].label + '\nТаймер завершён!');
+        }
+        pomodoroUpdateDisplay();
+
+        // ===== СПИСОК ДЕЛ =====
+        let todos = JSON.parse(localStorage.getItem('ki-todos') || '[]');
+        function saveTodos() { localStorage.setItem('ki-todos', JSON.stringify(todos)); }
+        function renderTodos() {
+            const list = document.getElementById('todoList');
+            list.innerHTML = '';
+            if (todos.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: var(--text-dim); font-size: 14px;">Пока нет задач. Добавь первую!</p>';
+                return;
+            }
+            todos.forEach((todo, index) => {
+                const div = document.createElement('div');
+                div.style.cssText = `display:flex;align-items:center;gap:10px;padding:12px 15px;background:rgba(255,255,255,0.08);border:1px solid var(--card-border);border-radius:12px;transition:background 0.2s;`;
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox'; checkbox.checked = todo.done;
+                checkbox.style.cssText = 'width:20px;height:20px;accent-color:var(--primary);cursor:pointer;';
+                checkbox.onchange = () => toggleTodo(index);
+                const text = document.createElement('span');
+                text.textContent = todo.text;
+                text.style.cssText = `flex:1;font-size:15px;color:${todo.done?'var(--text-dim)':'var(--text)'};text-decoration:${todo.done?'line-through':'none'};`;
+                const delBtn = document.createElement('button');
+                delBtn.textContent = '🗑️';
+                delBtn.style.cssText = 'background:none;border:none;font-size:18px;cursor:pointer;padding:4px;';
+                delBtn.onclick = () => deleteTodo(index);
+                div.appendChild(checkbox); div.appendChild(text); div.appendChild(delBtn);
+                list.appendChild(div);
+            });
+        }
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim(); if (text === '') return;
+            todos.push({ text, done: false }); input.value = ''; saveTodos(); renderTodos();
+        }
+        function toggleTodo(index) { todos[index].done = !todos[index].done; saveTodos(); renderTodos(); }
+        function deleteTodo(index) { todos.splice(index, 1); saveTodos(); renderTodos(); }
+        function clearTodos() {
+            if (todos.length === 0) return;
+            if (confirm('Удалить все задачи?')) { todos = []; saveTodos(); renderTodos(); }
+        }
+        renderTodos();
+
+        // ===== КЛАВИАТУРА ДЛЯ КАЛЬКУЛЯТОРА =====
         document.addEventListener('keydown', (e) => {
             if (e.key >= '0' && e.key <= '9') calcInput(e.key);
             else if (['+', '-', '*', '/', '.', '(', ')'].includes(e.key)) calcInput(e.key);
