@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ki-tools-v4.2-extera';
+const CACHE_NAME = 'ki-tools-v4.2';
 const FILES = [
     './', './index.html', './tools.html', './game.html', './site.html',
     './style.css', './favicon.svg', './manifest.json'
